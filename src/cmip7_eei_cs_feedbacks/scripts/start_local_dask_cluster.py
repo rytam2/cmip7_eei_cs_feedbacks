@@ -11,7 +11,11 @@ if __name__ == "__main__":
     scheduler = getattr(cluster, "scheduler_address", None)
     if scheduler is None:
         sched_obj = getattr(cluster, "scheduler", None)
-        scheduler = getattr(sched_obj, "address", "unknown") if sched_obj is not None else "unknown"
+        scheduler = (
+            getattr(sched_obj, "address", "unknown")
+            if sched_obj is not None
+            else "unknown"
+        )
     print(
         f"Local Dask cluster running at {dashboard} (scheduler: {scheduler}) — press Ctrl+C to exit"
     )
