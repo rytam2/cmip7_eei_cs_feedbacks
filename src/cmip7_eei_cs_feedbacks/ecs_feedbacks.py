@@ -28,7 +28,7 @@ def calculate_anomalies(abrupt, picontrol, n_years=150):
     if "lat" in picontrol.dims:
         picontrol = area_weighted_mean(picontrol)
     # Members loaded together are padded with NaN if they cover different years
-    abrupt = annual_mean(abrupt).dropna("year", how="all")
+    abrupt = annual_mean(abrupt).dropna("year", how="any")
     picontrol = annual_mean(picontrol)
 
     # The window shrinks at the ends of piControl, following Zehrung 2025
