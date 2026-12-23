@@ -6,8 +6,12 @@ def area_weighted_mean[T: (xr.DataArray, xr.Dataset)](ds: T) -> T:
 
 
 def annual_mean[T: (xr.DataArray, xr.Dataset)](ds: T) -> T:
-    """Average monthly data over calendar years, weighted by month length."""
+    """Average monthly data over calendar years, weighted by month length.
+
+    Years without all 12 months are set to NaN, following Zehrung et al. (2025), see
+    notebooks/01yy_calculate-ecs/0121_calculate-ecs.py in
+    https://doi.org/10.5281/zenodo.15485520
+    """
     days = ds.time.dt.days_in_month
-    total = (ds * days).groupby("time.year").sum()
-    # Count only days with data so that missing months do not bias the mean
-    return total / (ds.notnull() * days).groupby("time.year").sum()
+    mean = (ds * days).groupby("time.year").sum() / days.groupby("time.year").sum()
+    return mean.where(ds.groupby("time.year").count() == 12)
