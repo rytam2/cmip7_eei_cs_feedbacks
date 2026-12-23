@@ -20,6 +20,10 @@ platforms = ['linux-64']
 cmip7_eei_cs_feedbacks = { path = ".", editable = true }
 
 [tool.pixi.tasks]
+dask-cluster = { cmd = [
+    "python",
+    "src/cmip7_eei_cs_feedbacks/scripts/start_local_dask_cluster.py",
+] }
 
 [tool.pixi.dependencies]
 ruff = "*"
@@ -31,3 +35,4 @@ cartopy = "*"
 python = "3.14.*"
 pandas = "*"
 ipykernel = "*"
+netcdf4 = "*"
