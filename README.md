@@ -7,6 +7,8 @@ CMIP7 Hackathon working group on Earth’s energy imbalance (including aerosol f
 
 We use `ruff` to format the code.
 
+Shared path to store intermediate results: `/glade/work/dstiller/cmip7_eei_cs_feedbacks_data`
+
 # List of gotchas
 
 * FGOALS-g3-5 has uneven lat spacing -> use areacella or lat_bnds instead of cos(lat)
